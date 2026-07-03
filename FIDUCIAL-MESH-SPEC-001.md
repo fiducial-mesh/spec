@@ -93,11 +93,13 @@ and **Static-check** are Fiducial Mesh refinements of **Test** and
 vocabulary — is a **closed set**.
 
 **Annotation grammar.** The `Verification:` annotation is a
-**clause-initial** line of the form:
+**clause-initial, asterisk-emphasized** span:
 
-> `*Verification[ (<scope>)]: <method-expression>*[ — <prose description>]`
+> `*Verification[ (<scope>)]: <method-expression>*` — or bold `**…**` —
+> optionally followed by human-readable prose (any separator: ` — `, `. `,
+> or none).
 
-`<method-expression>` names one or more methods from the table above and
+The **method-expression** is bounded by the closing emphasis delimiter and
 is the only part the conformance harness interprets:
 
 - Methods combine with ` + ` (**conjunctive** — every listed method must
@@ -109,18 +111,25 @@ is the only part the conformance harness interprets:
   parenthetical qualifier (`Conformance-test (post-IAM)`). An optional
   `(<scope>)` after the `Verification` keyword scopes the whole annotation
   (`Verification (operational):`).
+- **Terminal punctuation** on the method-expression (a trailing `.` inside
+  the emphasis) is not part of a method token; **text after the closing
+  emphasis** is human-readable description, not part of the annotation,
+  regardless of separator.
 - **Scope notes and qualifiers are free-form and human-readable; they have
   no closed vocabulary and do not alter which methods are named.** Only the
-  method vocabulary is closed.
+  method vocabulary is closed. A qualifier that needs **normative force** is
+  promoted into requirement text as a `shall` — never carried in the
+  annotation.
 
 **Machine enumeration.** The conformance harness enumerates mandated
 requirements by extracting the **method tokens** (the closed table set)
-from each clause-initial `*Verification…*` line, keyed to the
-requirement's `[FM-*]` identifier per §0.2 (including decimal sub-clause
-extensions), and **ignoring** scope notes and qualifiers. A requirement is
-**Conformance-test-mandated** iff `Conformance-test` appears among its
-method tokens. An inline `` `Verification:` `` reference in running prose
-is **not** an annotation and is not enumerated.
+from each clause-initial asterisk-emphasized `Verification…` span, keyed to
+the requirement's `[FM-*]` identifier per §0.2 (including decimal sub-clause
+extensions), and **ignoring** scope notes, qualifiers, and terminal
+punctuation. A requirement is **Conformance-test-mandated** iff
+`Conformance-test` appears among its method tokens. An inline
+`` `Verification:` `` reference in running prose (a backtick code span) is
+**not** an annotation and is not enumerated.
 
 A requirement that cannot be assigned a verification method is not
 ready to merge into this Specification — by construction, "a requirement
@@ -6973,9 +6982,9 @@ Review chain (v1.2.2): **Watson (author) → Patton (adversarial structural) →
 
 **v1.2.3 — changes over v1.2.2** (clarifying; **no normative requirement changes**):
 
-- **CLARIFICATION — §0.5 `Verification:` annotation grammar.** §0.5 already defined the closed method vocabulary (Inspection / Analysis / Demonstration / Test / Conformance-test / Static-check) and the "final-line annotation" rule, but not the **grammar** of the annotation itself. Documented it: methods combine with ` + ` (conjunctive) or ` / ` (phased/conditional); a method may carry a free-form `of <artifact>` descriptor and/or a parenthetical qualifier; an optional `(<scope>)` may follow the `Verification` keyword. **Only the method vocabulary is a closed set — scope-notes and qualifiers are open/free-form and harness-*ignored*.** The harness enumerates mandated requirements by extracting method tokens from clause-initial `*Verification…*` lines (keyed to `[FM-*]` per §0.2, incl. decimal sub-clause extensions), ignoring qualifiers; inline prose mentions are not annotations. This makes the mandated-requirement count **machine-derivable** (the E-005 "spec as reliable oracle" property) rather than hand-maintained.
+- **CLARIFICATION — §0.5 `Verification:` annotation grammar.** §0.5 already defined the closed method vocabulary (Inspection / Analysis / Demonstration / Test / Conformance-test / Static-check) and the "final-line annotation" rule, but not the **grammar** of the annotation itself. Documented it: methods combine with ` + ` (conjunctive) or ` / ` (phased/conditional); a method may carry a free-form `of <artifact>` descriptor and/or a parenthetical qualifier; an optional `(<scope>)` may follow the `Verification` keyword. **Only the method vocabulary is a closed set — scope-notes and qualifiers are open/free-form and harness-*ignored*.** The annotation is a clause-initial **asterisk-emphasized** span (`*…*` or bold `**…**`); terminal punctuation and any text after the closing emphasis are ignored, as are backtick-code-span prose mentions. The harness enumerates mandated requirements by extracting method tokens (keyed to `[FM-*]` per §0.2, incl. decimal sub-clause extensions), ignoring qualifiers. This makes the mandated-requirement count **machine-derivable** (the E-005 "spec as reliable oracle" property) rather than hand-maintained. A qualifier needing normative force is promoted into requirement text as a `shall`, never carried in the annotation.
 - **Provenance — NASA/INCOSE lineage cited.** §0.5 now states the four base methods follow NASA SE practice (**NPR 7123.1**; **NASA/SP-2016-6105 Rev 2 §5.3**), with Conformance-test / Static-check as FM refinements of Test / Inspection; both docs added to §2.1.
-- **Origin.** Surfaced by the `fm-test-suite` denominator parser undercounting (120 vs 136) — a spec↔implementation feedback loop: the reference implementation drove the spec to make its verification grammar machine-regular. The **qualifier set was deliberately kept open** after Bob's parser flagged that a closed set would drop `[FM-IBX-0010]`'s `(post-IAM)` qualifier (136→135). **No requirement text changed; the existing annotations already conform to the documented grammar.**
+- **Origin.** Surfaced by the `fm-test-suite` denominator parser undercounting (120 vs 136) — a spec↔implementation feedback loop: the reference implementation drove the spec to make its verification grammar machine-regular. The **qualifier set was deliberately kept open** after Bob's parser flagged that a closed set would drop `[FM-IBX-0010]`'s `(post-IAM)` qualifier (136→135). Patton's adversarial census (166 annotations) drove the grammar's robustness — a first-draft strict reading mis-classified `[FM-INV-0007]`'s bold/trailing-period form (165/166); the grammar was amended (asterisk-emphasis `*`/`**`, terminal-punctuation and post-emphasis text ignored) so **all 166 classify with zero requirement-text change.** **No requirement text changed; conformance to the grammar is itself verified by the `fm-test-suite` grammar-conformance test** (Bob) — the "already conform" claim carries its verifier.
 
 Review chain (v1.2.3): **Watson (author) → Patton (adversarial structural) → Einstein (first-principles) → gate-2 (Turing/Hopper) → Judge (merge)** → tag v1.2.3.
 
