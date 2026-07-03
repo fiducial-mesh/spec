@@ -1,9 +1,9 @@
 ---
 title: "FIDUCIAL-MESH-HDBK-001 — Fiducial Mesh Handbook"
 doc_type: handbook
-status: released
-version: v1.2.1
-date: 2026-06-30
+status: draft
+version: v1.2.2
+date: 2026-07-03
 license: CC-BY-4.0
 copyright: "Copyright (c) 2026 Agentics Labs LLC"
 authors:
@@ -2063,8 +2063,12 @@ eight-pillars-MCC-is-host invariant = `[FM-MCC-0011]`;
 operational-state transitional clause = `[FM-MCC-0012]` — during the
 partial-load window a dispatch to a not-yet-loaded pillar surfaces
 `mcc.substrate_unavailable` as the call's **single terminal event**
-(frame-attributed when IAM is unloaded, principal-attributed once IAM
-has authenticated), with the `pcs.policy.divergence`
+(frame-attributed when IAM is unloaded — i.e. carrying the frame's
+*own* held `mcc-frame` principal-id **and** process-instance session-id
+per both `[FM-ACT-0003]` legs, verified locally against the trust chain
+via the frame's `[FM-MCC-0004]` substrate handles and **not**
+principal-less; principal-attributed to the IAM-verified caller once
+IAM has authenticated), with the `pcs.policy.divergence`
 (`mcc-partial-load`) record as a **non-terminal** companion on the
 divergence stream, emitted by the MCC frame as fallback emitter per
 the `[FM-PGE-0011]` rule; mcc.*
@@ -2754,7 +2758,7 @@ For the record, the design trajectory included the documents below
 
 ---
 
-*End of Fiducial Mesh Handbook v1.2.1.*
+*End of Fiducial Mesh Handbook v1.2.2.*
 
 The Handbook is the rationale / worked-example / narrative
 companion to the normative Specification (`FIDUCIAL-MESH-SPEC-001`).
