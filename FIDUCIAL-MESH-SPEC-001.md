@@ -86,7 +86,7 @@ Allowed verification methods:
 | **Static-check** | Automated lint, grep, AST analysis, or signature check — verified at build or commit time without running the system. |
 
 The four base methods (**Inspection, Analysis, Demonstration, Test**)
-follow NASA systems-engineering practice (NPR 7123.1; NASA Systems
+follow NASA systems-engineering practice (NPR 7123.1D; NASA Systems
 Engineering Handbook, NASA/SP-2016-6105 Rev 2, §5.3). **Conformance-test**
 and **Static-check** are Fiducial Mesh refinements of **Test** and
 **Inspection** respectively. This method vocabulary — and only the method
@@ -149,23 +149,30 @@ adopts that structure:
 
 - The inline `Verification:` annotations remain the **normative single
   source of truth** — human-local, in each requirement block.
-- A **Requirements Verification Matrix** is **generated** from those
-  annotations (per the derivation contract above), keyed by `[FM-*]`
-  identifier, and committed as a derived Specification artifact (regenerated
-  at tag time). It is **informative / derived, not normative**: its header
-  **shall** declare *"GENERATED from §0.5 annotations at `<commit>` — hand
-  edits fail CI; the annotations are normative, this matrix is derived."*
-  Two representations do not split the source of truth because only one —
-  the annotations — claims authority.
-- Drift is made **unmergeable, not discouraged**: a CI equality gate on
-  every Specification change regenerates the matrix and fails the build on
-  any mismatch against the committed copy.
+- A **Requirements Verification Matrix** — one row per requirement, keyed by
+  `[FM-*]` identifier — is the **derived machine interface**: **generated**
+  from the annotations per the derivation contract above, and published with
+  each release as an **informative, non-normative** artifact. It **shall**
+  carry a header declaring *"GENERATED from §0.5 annotations at `<commit>` —
+  hand edits fail CI; the annotations are normative, this matrix is derived."*
+  Two representations do not split the source of truth because only one — the
+  annotations — claims authority.
+- Drift is prevented by a **CI equality gate**: the release process
+  regenerates the matrix and fails on any mismatch with the committed copy —
+  hand edits are **unmergeable, not merely discouraged**.
 
 Implementations key on the matrix rows (regular by construction), so the
 punctuation-fragility of any single inline annotation is not load-bearing.
-Keeping the method vocabulary closed and the annotation clause-initial is
-what makes the matrix **derivable**; the generated, CI-enforced matrix is
-what makes the Specification a reliable machine oracle for the harness.
+Keeping the method vocabulary closed and the annotation clause-initial is what
+makes the matrix **derivable**.
+
+> **Delivery.** This increment establishes the **contract** — the derivation
+> grammar plus the RVM's form, provenance, and drift discipline. The
+> **generator, the committed matrix artifact, and the CI equality gate are not
+> part of this increment**; they are delivered by the conformance tooling
+> (`fm-test-suite`) as the immediate v1.2.3 follow-up, and the v1.2.3 **tag**
+> is cut only once they land — so a reader at the tag finds the matrix this
+> section describes.
 
 ### §0.6 Out of scope for this Specification
 
@@ -252,7 +259,7 @@ specified herein.
 | NIST SP 800-53 | Security and Privacy Controls for Information Systems |
 | FIPS 140-3 | Security Requirements for Cryptographic Modules |
 | ICD 705 | Sensitive Compartmented Information Facilities |
-| NPR 7123.1 | NASA Systems Engineering Processes and Requirements |
+| NPR 7123.1D | NASA Systems Engineering Processes and Requirements |
 | NASA/SP-2016-6105 Rev 2 | NASA Systems Engineering Handbook (verification methods §5.3; Requirements Verification Matrix, Appendix D / Table D-1) |
 
 ### §2.2 Industry / open standards
@@ -7009,8 +7016,8 @@ Review chain (v1.2.2): **Watson (author) → Patton (adversarial structural) →
 **v1.2.3 — changes over v1.2.2** (clarifying; **no normative requirement changes**):
 
 - **CLARIFICATION — §0.5 `Verification:` annotation grammar.** §0.5 already defined the closed method vocabulary (Inspection / Analysis / Demonstration / Test / Conformance-test / Static-check) and the "final-line annotation" rule, but not the **grammar** of the annotation itself. Documented it: methods combine with ` + ` (conjunctive) or ` / ` (phased/conditional); a method may carry a free-form `of <artifact>` descriptor and/or a parenthetical qualifier; an optional `(<scope>)` may follow the `Verification` keyword. **Only the method vocabulary is a closed set — scope-notes and qualifiers are open/free-form and harness-*ignored*.** The annotation is a clause-initial **asterisk-emphasized** span (`*…*` or bold `**…**`); terminal punctuation and any text after the closing emphasis are ignored, as are backtick-code-span prose mentions. The harness enumerates mandated requirements by extracting method tokens (keyed to `[FM-*]` per §0.2, incl. decimal sub-clause extensions), ignoring qualifiers. A qualifier needing normative force is promoted into requirement text as a `shall`, never carried in the annotation.
-- **PIVOT (Judge-directed, after checking what NASA actually prescribes) — grammar as *derivation contract* + a *generated* Requirements Verification Matrix as the machine interface.** NASA makes verification assignment machine-readable **structurally, as a matrix** (NASA/SP-2016-6105 Rev 2, **Appendix D / Table D-1**), not as a parsed inline sentence — which is *why* an inline grammar is punctuation-fragile (the `[FM-INV-0007]` catch is the proof-by-existence). So the inline annotations stay the **normative single source of truth**, the grammar above is reframed as the **derivation contract**, and a **Requirements Verification Matrix is generated** from the annotations, committed as a derived (informative, non-normative) Specification artifact, and **CI-equality-gated** (regenerate → diff → mismatch fails the build). Implementations key on the regular-by-construction matrix rows, so no single annotation's punctuation is load-bearing. The NASA citation becomes **load-bearing** — we produce the actual Appendix-D artifact — not decorative. Matrix generator + CI gate ride as an immediate follow-up (fm-test-suite `fm-mandated` writer; Bob). **Still clarifying — the matrix is derived, no requirement semantics change, count stays 136.**
-- **Provenance — NASA/INCOSE lineage cited.** §0.5 now states the four base methods follow NASA SE practice (**NPR 7123.1**; **NASA/SP-2016-6105 Rev 2 §5.3**), with Conformance-test / Static-check as FM refinements of Test / Inspection; both docs added to §2.1.
+- **PIVOT (Judge-directed, after checking what NASA actually prescribes) — grammar as *derivation contract* + a *generated* Requirements Verification Matrix as the machine interface.** NASA makes verification assignment machine-readable **structurally, as a matrix** (NASA/SP-2016-6105 Rev 2, **Appendix D / Table D-1**), not as a parsed inline sentence — which is *why* an inline grammar is punctuation-fragile (the `[FM-INV-0007]` catch is the proof-by-existence). So the inline annotations stay the **normative single source of truth**, the grammar above is reframed as the **derivation contract**, and this increment **establishes the contract** for a **Requirements Verification Matrix** generated from the annotations — informative/derived, SOT-header-declared, drift-prevented by a CI equality gate — so implementations key on the regular-by-construction matrix rows and no single annotation's punctuation is load-bearing. The NASA citation becomes **load-bearing** — we will produce the actual Appendix-D artifact — not decorative. **The generator, the committed matrix artifact, and the CI gate are NOT part of this increment**; they land as the immediate v1.2.3 follow-up (fm-test-suite `fm-mandated` writer; Bob), and the v1.2.3 **tag** is cut only after they land. **Still clarifying — no requirement semantics change; the *Conformance-test-mandated* count stays 136 (of 143 total requirements).**
+- **Provenance — NASA/INCOSE lineage cited.** §0.5 now states the four base methods follow NASA SE practice (**NPR 7123.1D**; **NASA/SP-2016-6105 Rev 2 §5.3**), with Conformance-test / Static-check as FM refinements of Test / Inspection; both docs added to §2.1.
 - **Origin.** Surfaced by the `fm-test-suite` denominator parser undercounting (120 vs 136) — a spec↔implementation feedback loop: the reference implementation drove the spec to make its verification grammar machine-regular. The **qualifier set was deliberately kept open** after Bob's parser flagged that a closed set would drop `[FM-IBX-0010]`'s `(post-IAM)` qualifier (136→135). Patton's adversarial census (166 annotations) drove the grammar's robustness — a first-draft strict reading mis-classified `[FM-INV-0007]`'s bold/trailing-period form (165/166); the grammar was amended (asterisk-emphasis `*`/`**`, terminal-punctuation and post-emphasis text ignored) so **all 166 classify with zero requirement-text change.** **No requirement text changed; conformance to the grammar is itself verified by the `fm-test-suite` grammar-conformance test** (Bob) — the "already conform" claim carries its verifier.
 
 Review chain (v1.2.3): **Watson (author) → Patton (adversarial structural) → Einstein (first-principles) → gate-2 (Turing/Hopper) → Judge (merge)** → tag v1.2.3.
