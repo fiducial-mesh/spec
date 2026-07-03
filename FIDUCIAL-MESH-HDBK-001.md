@@ -2758,6 +2758,23 @@ For the record, the design trajectory included the documents below
 
 ---
 
+## Revision History
+
+The Handbook versions **in lockstep** with `FIDUCIAL-MESH-SPEC-001` — it
+is the companion to a specific Spec version and ships as a set. Each
+entry tracks the Spec increment it accompanies; the normative change
+record lives in the Spec's changelog.
+
+| Version | Date | Status | Summary |
+|---------|------|--------|---------|
+| **v1.0** | 2026-06-10 | released | Initial release — companion Handbook to SPEC-001 v1.0 (seven-pass review chain). |
+| **v1.1** | 2026-06-28 | released | Companion to SPEC v1.1 (packaging substrate + MCC build-out narrative; CC-BY-4.0 relicense). |
+| **v1.2** | 2026-06-30 | released | Companion to SPEC v1.2 (STD→SPEC rename reflected; publication-readiness sweep). |
+| **v1.2.1** | 2026-06-30 | released | Corrective accuracy pass — nine Handbook-accuracy defects against the v1.2 Spec; §1.5.1 reasoning-runtime framing tied to the transitional clause `[FM-INV-0006.1]`. |
+| **v1.2.2** | 2026-07-03 | draft | Companion sync to SPEC v1.2.2. Narrative tracks the `[FM-MCC-0013]` `substrate_unavailable[iam]` frame-attribution clarification — the frame's *own* held `mcc-frame` identity + process-instance session (both `[FM-ACT-0003]` legs), verified locally, **not** principal-less. No other Handbook change. |
+
+---
+
 *End of Fiducial Mesh Handbook v1.2.2.*
 
 The Handbook is the rationale / worked-example / narrative
