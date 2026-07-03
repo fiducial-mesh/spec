@@ -134,12 +134,38 @@ punctuation. A requirement is **Conformance-test-mandated** iff
 A requirement that cannot be assigned a verification method is not
 ready to merge into this Specification — by construction, "a requirement
 the harness cannot check is not done." The verification method is the
-bridge from this Specification to the conformance harness; the regular
-form above is the **contract** that lets the mandated-requirement count be
-*derived* mechanically from this Specification rather than maintained by
-hand. Keeping the method vocabulary closed and the annotation
-clause-initial is what makes the Specification a reliable machine oracle
-for the harness.
+bridge from this Specification to the conformance harness; the annotation
+grammar above is the **derivation contract** — how the machine interface is
+produced from the human-local annotations — not the machine interface
+itself.
+
+**Requirements Verification Matrix (the generated machine interface).**
+NASA systems-engineering practice makes verification assignment
+machine-readable **structurally, as a matrix**, not grammatically:
+NASA/SP-2016-6105 Rev 2, **Appendix D — Requirements Verification Matrix**
+(Table D-1) is a table with one row per requirement (identifier, method(s),
+success criteria), kept distinct from requirement text. This Specification
+adopts that structure:
+
+- The inline `Verification:` annotations remain the **normative single
+  source of truth** — human-local, in each requirement block.
+- A **Requirements Verification Matrix** is **generated** from those
+  annotations (per the derivation contract above), keyed by `[FM-*]`
+  identifier, and committed as a derived Specification artifact (regenerated
+  at tag time). It is **informative / derived, not normative**: its header
+  **shall** declare *"GENERATED from §0.5 annotations at `<commit>` — hand
+  edits fail CI; the annotations are normative, this matrix is derived."*
+  Two representations do not split the source of truth because only one —
+  the annotations — claims authority.
+- Drift is made **unmergeable, not discouraged**: a CI equality gate on
+  every Specification change regenerates the matrix and fails the build on
+  any mismatch against the committed copy.
+
+Implementations key on the matrix rows (regular by construction), so the
+punctuation-fragility of any single inline annotation is not load-bearing.
+Keeping the method vocabulary closed and the annotation clause-initial is
+what makes the matrix **derivable**; the generated, CI-enforced matrix is
+what makes the Specification a reliable machine oracle for the harness.
 
 ### §0.6 Out of scope for this Specification
 
@@ -227,7 +253,7 @@ specified herein.
 | FIPS 140-3 | Security Requirements for Cryptographic Modules |
 | ICD 705 | Sensitive Compartmented Information Facilities |
 | NPR 7123.1 | NASA Systems Engineering Processes and Requirements |
-| NASA/SP-2016-6105 Rev 2 | NASA Systems Engineering Handbook (verification methods, §5.3) |
+| NASA/SP-2016-6105 Rev 2 | NASA Systems Engineering Handbook (verification methods §5.3; Requirements Verification Matrix, Appendix D / Table D-1) |
 
 ### §2.2 Industry / open standards
 
@@ -6982,7 +7008,8 @@ Review chain (v1.2.2): **Watson (author) → Patton (adversarial structural) →
 
 **v1.2.3 — changes over v1.2.2** (clarifying; **no normative requirement changes**):
 
-- **CLARIFICATION — §0.5 `Verification:` annotation grammar.** §0.5 already defined the closed method vocabulary (Inspection / Analysis / Demonstration / Test / Conformance-test / Static-check) and the "final-line annotation" rule, but not the **grammar** of the annotation itself. Documented it: methods combine with ` + ` (conjunctive) or ` / ` (phased/conditional); a method may carry a free-form `of <artifact>` descriptor and/or a parenthetical qualifier; an optional `(<scope>)` may follow the `Verification` keyword. **Only the method vocabulary is a closed set — scope-notes and qualifiers are open/free-form and harness-*ignored*.** The annotation is a clause-initial **asterisk-emphasized** span (`*…*` or bold `**…**`); terminal punctuation and any text after the closing emphasis are ignored, as are backtick-code-span prose mentions. The harness enumerates mandated requirements by extracting method tokens (keyed to `[FM-*]` per §0.2, incl. decimal sub-clause extensions), ignoring qualifiers. This makes the mandated-requirement count **machine-derivable** (the E-005 "spec as reliable oracle" property) rather than hand-maintained. A qualifier needing normative force is promoted into requirement text as a `shall`, never carried in the annotation.
+- **CLARIFICATION — §0.5 `Verification:` annotation grammar.** §0.5 already defined the closed method vocabulary (Inspection / Analysis / Demonstration / Test / Conformance-test / Static-check) and the "final-line annotation" rule, but not the **grammar** of the annotation itself. Documented it: methods combine with ` + ` (conjunctive) or ` / ` (phased/conditional); a method may carry a free-form `of <artifact>` descriptor and/or a parenthetical qualifier; an optional `(<scope>)` may follow the `Verification` keyword. **Only the method vocabulary is a closed set — scope-notes and qualifiers are open/free-form and harness-*ignored*.** The annotation is a clause-initial **asterisk-emphasized** span (`*…*` or bold `**…**`); terminal punctuation and any text after the closing emphasis are ignored, as are backtick-code-span prose mentions. The harness enumerates mandated requirements by extracting method tokens (keyed to `[FM-*]` per §0.2, incl. decimal sub-clause extensions), ignoring qualifiers. A qualifier needing normative force is promoted into requirement text as a `shall`, never carried in the annotation.
+- **PIVOT (Judge-directed, after checking what NASA actually prescribes) — grammar as *derivation contract* + a *generated* Requirements Verification Matrix as the machine interface.** NASA makes verification assignment machine-readable **structurally, as a matrix** (NASA/SP-2016-6105 Rev 2, **Appendix D / Table D-1**), not as a parsed inline sentence — which is *why* an inline grammar is punctuation-fragile (the `[FM-INV-0007]` catch is the proof-by-existence). So the inline annotations stay the **normative single source of truth**, the grammar above is reframed as the **derivation contract**, and a **Requirements Verification Matrix is generated** from the annotations, committed as a derived (informative, non-normative) Specification artifact, and **CI-equality-gated** (regenerate → diff → mismatch fails the build). Implementations key on the regular-by-construction matrix rows, so no single annotation's punctuation is load-bearing. The NASA citation becomes **load-bearing** — we produce the actual Appendix-D artifact — not decorative. Matrix generator + CI gate ride as an immediate follow-up (fm-test-suite `fm-mandated` writer; Bob). **Still clarifying — the matrix is derived, no requirement semantics change, count stays 136.**
 - **Provenance — NASA/INCOSE lineage cited.** §0.5 now states the four base methods follow NASA SE practice (**NPR 7123.1**; **NASA/SP-2016-6105 Rev 2 §5.3**), with Conformance-test / Static-check as FM refinements of Test / Inspection; both docs added to §2.1.
 - **Origin.** Surfaced by the `fm-test-suite` denominator parser undercounting (120 vs 136) — a spec↔implementation feedback loop: the reference implementation drove the spec to make its verification grammar machine-regular. The **qualifier set was deliberately kept open** after Bob's parser flagged that a closed set would drop `[FM-IBX-0010]`'s `(post-IAM)` qualifier (136→135). Patton's adversarial census (166 annotations) drove the grammar's robustness — a first-draft strict reading mis-classified `[FM-INV-0007]`'s bold/trailing-period form (165/166); the grammar was amended (asterisk-emphasis `*`/`**`, terminal-punctuation and post-emphasis text ignored) so **all 166 classify with zero requirement-text change.** **No requirement text changed; conformance to the grammar is itself verified by the `fm-test-suite` grammar-conformance test** (Bob) — the "already conform" claim carries its verifier.
 
