@@ -1,7 +1,7 @@
 ---
 title: "FIDUCIAL-MESH-SPEC-001 — Fiducial Mesh Platform Specification"
 doc_type: specification
-status: draft
+status: released
 version: v1.2.2
 date: 2026-07-03
 license: CC-BY-4.0
@@ -6886,7 +6886,7 @@ matching ACT events exist for every deviation entry whose
 | **v1.1** | 2026-06-28 | released | See v1.1 changes below. |
 | **v1.2** | 2026-06-30 | released | Publication-readiness sweep + **one normative addition** (`[FM-INV-0007]` Registry sole-source). See v1.2 changes below. |
 | **v1.2.1** | 2026-06-30 | released | Corrective increment — **one normative refinement** (`[FM-PCS-0012]` emergency-source completeness; close the immunity window) coordinated with the HDBK-001 v1.2.1 accuracy pass. See v1.2.1 changes below. |
-| **v1.2.2** | 2026-07-03 | draft | Clarifying increment — **no new mechanism; one normative precondition made explicit**: harmonizes `[FM-MCC-0013]` `substrate_unavailable[iam]` attribution with the L5401 pre-auth rule (frame's held `mcc-frame` principal-id + process-instance session-id — both `[FM-ACT-0003]` legs), and adds the frame serving precondition; closes the bootstrap race at its `[FM-IAM-0001]` root (own-identity locality). Retires spec#127 without the reverted carve-out. See v1.2.2 changes below. |
+| **v1.2.2** | 2026-07-03 | released | Clarifying increment — **no new mechanism; one normative precondition made explicit**: harmonizes `[FM-MCC-0013]` `substrate_unavailable[iam]` attribution with the L5401 pre-auth rule (frame's held `mcc-frame` principal-id + process-instance session-id — both `[FM-ACT-0003]` legs), and adds the frame serving precondition; closes the bootstrap race at its `[FM-IAM-0001]` root (own-identity locality). Retires spec#127 without the reverted carve-out. See v1.2.2 changes below. |
 
 **v1.1 — changes over v1.0** (additive; no v1.0 requirement removed or weakened):
 

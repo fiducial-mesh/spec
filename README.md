@@ -13,7 +13,7 @@ This repository holds the two canonical documents.
 | [**`FIDUCIAL-MESH-SPEC-001`**](FIDUCIAL-MESH-SPEC-001.md) | **The Specification** — normative requirements (RFC 2119 keywords, numbered `FM-*` IDs, per-pillar Conformance Profiles). This is what you build to. |
 | [**`FIDUCIAL-MESH-HDBK-001`**](FIDUCIAL-MESH-HDBK-001.md) | **The Handbook** — the companion narrative: rationale, design history, worked examples. This is what you read to understand the Specification. |
 
-**Current version: v1.2.1** (see [tags](../../tags) and [releases](../../releases)).
+**Current version: v1.2.2** (see [tags](../../tags) and [releases](../../releases)).
 
 ## The shape
 
