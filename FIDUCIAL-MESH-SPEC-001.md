@@ -1,8 +1,8 @@
 ---
 title: "FIDUCIAL-MESH-SPEC-001 — Fiducial Mesh Platform Specification"
 doc_type: specification
-status: released
-version: v1.2.2
+status: draft
+version: v1.2.3
 date: 2026-07-03
 license: CC-BY-4.0
 copyright: "Copyright (c) 2026 Agentics Labs LLC"
@@ -85,10 +85,52 @@ Allowed verification methods:
 | **Conformance-test** | Automated test in the Fiducial Mesh conformance harness — verified mechanically against the deployed substrate. Subset of Test, distinguished because Conformance-test is binding for substrate-matrix profile rows per §0.4. |
 | **Static-check** | Automated lint, grep, AST analysis, or signature check — verified at build or commit time without running the system. |
 
+The four base methods (**Inspection, Analysis, Demonstration, Test**)
+follow NASA systems-engineering practice (NPR 7123.1; NASA Systems
+Engineering Handbook, NASA/SP-2016-6105 Rev 2, §5.3). **Conformance-test**
+and **Static-check** are Fiducial Mesh refinements of **Test** and
+**Inspection** respectively. This method vocabulary — and only the method
+vocabulary — is a **closed set**.
+
+**Annotation grammar.** The `Verification:` annotation is a
+**clause-initial** line of the form:
+
+> `*Verification[ (<scope>)]: <method-expression>*[ — <prose description>]`
+
+`<method-expression>` names one or more methods from the table above and
+is the only part the conformance harness interprets:
+
+- Methods combine with ` + ` (**conjunctive** — every listed method must
+  pass, e.g. `Static-check + Conformance-test`) or ` / ` (**phased /
+  conditional** — a different method applies per phase or condition, e.g.
+  `Inspection (current) / Conformance-test (post-IAM-operational)`).
+- A method **may** carry a human-readable **scope note** — an
+  `of <artifact>` descriptor (`Inspection of deviation registry`) and/or a
+  parenthetical qualifier (`Conformance-test (post-IAM)`). An optional
+  `(<scope>)` after the `Verification` keyword scopes the whole annotation
+  (`Verification (operational):`).
+- **Scope notes and qualifiers are free-form and human-readable; they have
+  no closed vocabulary and do not alter which methods are named.** Only the
+  method vocabulary is closed.
+
+**Machine enumeration.** The conformance harness enumerates mandated
+requirements by extracting the **method tokens** (the closed table set)
+from each clause-initial `*Verification…*` line, keyed to the
+requirement's `[FM-*]` identifier per §0.2 (including decimal sub-clause
+extensions), and **ignoring** scope notes and qualifiers. A requirement is
+**Conformance-test-mandated** iff `Conformance-test` appears among its
+method tokens. An inline `` `Verification:` `` reference in running prose
+is **not** an annotation and is not enumerated.
+
 A requirement that cannot be assigned a verification method is not
 ready to merge into this Specification — by construction, "a requirement
 the harness cannot check is not done." The verification method is the
-bridge from this Specification to the conformance harness.
+bridge from this Specification to the conformance harness; the regular
+form above is the **contract** that lets the mandated-requirement count be
+*derived* mechanically from this Specification rather than maintained by
+hand. Keeping the method vocabulary closed and the annotation
+clause-initial is what makes the Specification a reliable machine oracle
+for the harness.
 
 ### §0.6 Out of scope for this Specification
 
@@ -175,6 +217,8 @@ specified herein.
 | NIST SP 800-53 | Security and Privacy Controls for Information Systems |
 | FIPS 140-3 | Security Requirements for Cryptographic Modules |
 | ICD 705 | Sensitive Compartmented Information Facilities |
+| NPR 7123.1 | NASA Systems Engineering Processes and Requirements |
+| NASA/SP-2016-6105 Rev 2 | NASA Systems Engineering Handbook (verification methods, §5.3) |
 
 ### §2.2 Industry / open standards
 
@@ -6887,6 +6931,7 @@ matching ACT events exist for every deviation entry whose
 | **v1.2** | 2026-06-30 | released | Publication-readiness sweep + **one normative addition** (`[FM-INV-0007]` Registry sole-source). See v1.2 changes below. |
 | **v1.2.1** | 2026-06-30 | released | Corrective increment — **one normative refinement** (`[FM-PCS-0012]` emergency-source completeness; close the immunity window) coordinated with the HDBK-001 v1.2.1 accuracy pass. See v1.2.1 changes below. |
 | **v1.2.2** | 2026-07-03 | released | Clarifying increment — **no new mechanism; one normative precondition made explicit**: harmonizes `[FM-MCC-0013]` `substrate_unavailable[iam]` attribution with the L5401 pre-auth rule (frame's held `mcc-frame` principal-id + process-instance session-id — both `[FM-ACT-0003]` legs), and adds the frame serving precondition; closes the bootstrap race at its `[FM-IAM-0001]` root (own-identity locality). Retires spec#127 without the reverted carve-out. See v1.2.2 changes below. |
+| **v1.2.3** | 2026-07-03 | draft | Clarifying increment — **no normative requirement changes**: documents the §0.5 `Verification:` **annotation grammar** (method combinators `+`/`/`, open scope-notes/qualifiers, closed method vocabulary, clause-initial-only) so the mandated-requirement count is machine-*derivable* not hand-maintained; cites the NASA/INCOSE verification-method lineage (§0.5, §2.1). Surfaced by the fm-test-suite parser undercount. See v1.2.3 changes below. |
 
 **v1.1 — changes over v1.0** (additive; no v1.0 requirement removed or weakened):
 
@@ -6926,9 +6971,17 @@ Review chain (v1.2.1): **Watson (author) → Patton (adversarial structural) →
 
 Review chain (v1.2.2): **Watson (author) → Patton (adversarial structural) → Einstein (first-principles: confirm the clarification dissolves the crypto-chain + aggregation findings) → Judge (merge)** → tag v1.2.2.
 
+**v1.2.3 — changes over v1.2.2** (clarifying; **no normative requirement changes**):
+
+- **CLARIFICATION — §0.5 `Verification:` annotation grammar.** §0.5 already defined the closed method vocabulary (Inspection / Analysis / Demonstration / Test / Conformance-test / Static-check) and the "final-line annotation" rule, but not the **grammar** of the annotation itself. Documented it: methods combine with ` + ` (conjunctive) or ` / ` (phased/conditional); a method may carry a free-form `of <artifact>` descriptor and/or a parenthetical qualifier; an optional `(<scope>)` may follow the `Verification` keyword. **Only the method vocabulary is a closed set — scope-notes and qualifiers are open/free-form and harness-*ignored*.** The harness enumerates mandated requirements by extracting method tokens from clause-initial `*Verification…*` lines (keyed to `[FM-*]` per §0.2, incl. decimal sub-clause extensions), ignoring qualifiers; inline prose mentions are not annotations. This makes the mandated-requirement count **machine-derivable** (the E-005 "spec as reliable oracle" property) rather than hand-maintained.
+- **Provenance — NASA/INCOSE lineage cited.** §0.5 now states the four base methods follow NASA SE practice (**NPR 7123.1**; **NASA/SP-2016-6105 Rev 2 §5.3**), with Conformance-test / Static-check as FM refinements of Test / Inspection; both docs added to §2.1.
+- **Origin.** Surfaced by the `fm-test-suite` denominator parser undercounting (120 vs 136) — a spec↔implementation feedback loop: the reference implementation drove the spec to make its verification grammar machine-regular. The **qualifier set was deliberately kept open** after Bob's parser flagged that a closed set would drop `[FM-IBX-0010]`'s `(post-IAM)` qualifier (136→135). **No requirement text changed; the existing annotations already conform to the documented grammar.**
+
+Review chain (v1.2.3): **Watson (author) → Patton (adversarial structural) → Einstein (first-principles) → gate-2 (Turing/Hopper) → Judge (merge)** → tag v1.2.3.
+
 ---
 
-*End of FIDUCIAL-MESH-SPEC-001 v1.2.2.*
+*End of FIDUCIAL-MESH-SPEC-001 v1.2.3.*
 
 This Specification is the source of truth for the normative requirements
 Fiducial Mesh implementations satisfy. The companion handbook
