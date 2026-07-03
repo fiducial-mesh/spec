@@ -1,7 +1,7 @@
 ---
 title: "FIDUCIAL-MESH-HDBK-001 — Fiducial Mesh Handbook"
 doc_type: handbook
-status: draft
+status: released
 version: v1.2.2
 date: 2026-07-03
 license: CC-BY-4.0
@@ -2771,7 +2771,7 @@ record lives in the Spec's changelog.
 | **v1.1** | 2026-06-28 | released | Companion to SPEC v1.1 (packaging substrate + MCC build-out narrative; CC-BY-4.0 relicense). |
 | **v1.2** | 2026-06-30 | released | Companion to SPEC v1.2 (STD→SPEC rename reflected; publication-readiness sweep). |
 | **v1.2.1** | 2026-06-30 | released | Corrective accuracy pass — nine Handbook-accuracy defects against the v1.2 Spec; §1.5.1 reasoning-runtime framing tied to the transitional clause `[FM-INV-0006.1]`. |
-| **v1.2.2** | 2026-07-03 | draft | Companion sync to SPEC v1.2.2. Narrative tracks the `[FM-MCC-0013]` `substrate_unavailable[iam]` frame-attribution clarification — the frame's *own* held `mcc-frame` identity + process-instance session (both `[FM-ACT-0003]` legs), verified locally, **not** principal-less. No other Handbook change. |
+| **v1.2.2** | 2026-07-03 | released | Companion sync to SPEC v1.2.2. Narrative tracks the `[FM-MCC-0013]` `substrate_unavailable[iam]` frame-attribution clarification — the frame's *own* held `mcc-frame` identity + process-instance session (both `[FM-ACT-0003]` legs), verified locally, **not** principal-less. No other Handbook change. |
 
 ---
 
