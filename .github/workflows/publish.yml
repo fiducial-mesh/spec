@@ -68,6 +68,7 @@ jobs:
           }
           build FIDUCIAL-MESH-SPEC-001 "FIDUCIAL-MESH-SPEC-001 — Fiducial Mesh Specification"
           build FIDUCIAL-MESH-HDBK-001 "FIDUCIAL-MESH-HDBK-001 — Fiducial Mesh Handbook"
+          build FIDUCIAL-MESH-RVM-001 "FIDUCIAL-MESH-RVM-001 — Requirements Verification Matrix (generated)"
           ls -lh *.pdf
 
       - name: Attach both PDFs to the release
@@ -79,3 +80,4 @@ jobs:
           files: |
             FIDUCIAL-MESH-SPEC-001.pdf
             FIDUCIAL-MESH-HDBK-001.pdf
+            FIDUCIAL-MESH-RVM-001.pdf

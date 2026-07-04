@@ -1,0 +1,73 @@
+name: RVM equality gate
+
+# FIDUCIAL-MESH-RVM-001.md is GENERATED from SPEC-001 §0.5 annotations (the derivation contract) —
+# "hand edits fail CI; the annotations are normative, this matrix is derived." This gate regenerates
+# the matrix from the spec and fails on any drift from the committed file, and on any no-annotation
+# (§0.5-defect) requirement. GitHub-hosted runner only (public / fork-PR safety, same as publish.yml).
+
+on:
+  pull_request:
+    paths:
+      - 'FIDUCIAL-MESH-SPEC-001.md'
+      - 'FIDUCIAL-MESH-RVM-001.md'
+      - '.github/workflows/rvm-gate.yml'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  rvm-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout spec (full history — the SOT commit is derived via git log)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # The generator is the SINGLE SOURCE — never vendored into this repo. It lives in the
+      # (private) fm-test-suite repo, so this cross-repo read needs a token with read access to it.
+      # FLEET_CI_TOKEN: a fleet GitHub App installation token (ki7mt-*[bot]) or fine-grained PAT
+      # scoped read-only to fiducial-mesh/fm-test-suite. (Design point flagged to Watson/Judge — if
+      # both repos flip public per the disclosure gate, the default GITHUB_TOKEN suffices and this
+      # secret can be dropped.)
+      - name: Checkout fm-test-suite (the fm-mandated generator)
+        uses: actions/checkout@v4
+        with:
+          repository: fiducial-mesh/fm-test-suite
+          ref: main
+          path: .fm-test-suite
+          token: ${{ secrets.FLEET_CI_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install the generator
+        run: pip install ./.fm-test-suite
+
+      - name: Regenerate the RVM and gate on drift + §0.5 defects
+        run: |
+          # SOT commit = the LAST commit that touched SPEC-001.md, NOT HEAD. Stamping HEAD would make
+          # the "commit spec + regenerated RVM" step move HEAD and the gate mismatch forever (Watson).
+          SOT="$(git log -1 --format=%H -- FIDUCIAL-MESH-SPEC-001.md)"
+          echo "RVM source-of-truth commit (last SPEC-001 touch): ${SOT}"
+          fm-mandated FIDUCIAL-MESH-SPEC-001.md --rvm --commit "${SOT}" --out /tmp/rvm-regenerated.md
+
+          # (1) EQUALITY GATE — the committed matrix must byte-match the regenerated one.
+          if ! diff -u FIDUCIAL-MESH-RVM-001.md /tmp/rvm-regenerated.md; then
+            echo "::error::FIDUCIAL-MESH-RVM-001.md is stale or hand-edited. Regenerate with:"
+            echo "::error::  fm-mandated FIDUCIAL-MESH-SPEC-001.md --rvm --commit \$(git log -1 --format=%H -- FIDUCIAL-MESH-SPEC-001.md) --out FIDUCIAL-MESH-RVM-001.md"
+            exit 1
+          fi
+
+          # (2) STRICT §0.5 gate — a requirement with no Verification method is not merge-ready (§0.5).
+          if grep -q '§0.5 defect' FIDUCIAL-MESH-RVM-001.md; then
+            echo "::error::A requirement carries no Verification annotation (§0.5 defect) — not merge-ready:"
+            grep -n '§0.5 defect' FIDUCIAL-MESH-RVM-001.md
+            exit 1
+          fi
+
+          echo "RVM equality gate PASS — matrix matches the §0.5 annotations, no defect rows."
