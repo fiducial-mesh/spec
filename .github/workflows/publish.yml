@@ -42,6 +42,7 @@ jobs:
       - name: Glyph fallback (prose Unicode → math; fenced diagrams keep the monofont)
         run: |
           cat > glyph-fallback.tex <<'TEX'
+          \usepackage{amssymb}
           \usepackage{newunicodechar}
           \newunicodechar{→}{\ensuremath{\rightarrow}}
           \newunicodechar{↔}{\ensuremath{\leftrightarrow}}
@@ -49,6 +50,7 @@ jobs:
           \newunicodechar{≠}{\ensuremath{\neq}}
           \newunicodechar{⊃}{\ensuremath{\supset}}
           \newunicodechar{∈}{\ensuremath{\in}}
+          \newunicodechar{✓}{\ensuremath{\checkmark}}
           TEX
 
       - name: Build SPEC + Handbook PDFs
@@ -68,6 +70,7 @@ jobs:
           }
           build FIDUCIAL-MESH-SPEC-001 "FIDUCIAL-MESH-SPEC-001 — Fiducial Mesh Specification"
           build FIDUCIAL-MESH-HDBK-001 "FIDUCIAL-MESH-HDBK-001 — Fiducial Mesh Handbook"
+          build FIDUCIAL-MESH-RVM-001 "FIDUCIAL-MESH-RVM-001 — Requirements Verification Matrix (generated)"
           ls -lh *.pdf
 
       - name: Attach both PDFs to the release
@@ -79,3 +82,4 @@ jobs:
           files: |
             FIDUCIAL-MESH-SPEC-001.pdf
             FIDUCIAL-MESH-HDBK-001.pdf
+            FIDUCIAL-MESH-RVM-001.pdf

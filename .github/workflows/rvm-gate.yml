@@ -1,0 +1,64 @@
+name: RVM equality gate
+
+# FIDUCIAL-MESH-RVM-001.md is GENERATED from SPEC-001 §0.5 annotations (the derivation contract) —
+# "hand edits fail CI; the annotations are normative, this matrix is derived." This gate regenerates
+# the matrix from the spec and fails on any drift from the committed file, and on any no-annotation
+# (§0.5-defect) requirement. GitHub-hosted runner only (public / fork-PR safety, same as publish.yml).
+
+on:
+  pull_request:
+    paths:
+      - 'FIDUCIAL-MESH-SPEC-001.md'
+      - 'FIDUCIAL-MESH-RVM-001.md'
+      - '.github/workflows/rvm-gate.yml'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  rvm-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout spec (full history — the SOT commit is derived via git log)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # The generator is the SINGLE SOURCE — never vendored into this repo (vendoring would
+      # duplicate it, and drift is exactly what the RVM exists to prevent). Both repos are public,
+      # so the default checkout reads it with no token.
+      - name: Checkout fm-test-suite (the fm-mandated generator)
+        uses: actions/checkout@v4
+        with:
+          repository: fiducial-mesh/fm-test-suite
+          ref: main
+          path: .fm-test-suite
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install the generator
+        run: pip install ./.fm-test-suite
+
+      - name: Regenerate the RVM (--strict gates §0.5 no-annotation defects)
+        run: |
+          # SOT commit = the LAST commit that touched SPEC-001.md, NOT HEAD. Stamping HEAD would make
+          # the "commit spec + regenerated RVM" step move HEAD and the gate mismatch forever (Watson).
+          SOT="$(git log -1 --format=%H -- FIDUCIAL-MESH-SPEC-001.md)"
+          echo "RVM source-of-truth commit (last SPEC-001 touch): ${SOT}"
+          # --strict: exit non-zero naming any requirement with no §0.5 annotation (structured check,
+          # not a grep of the rendered prose — Turing/Watson finding).
+          fm-mandated FIDUCIAL-MESH-SPEC-001.md --rvm --strict --commit "${SOT}" --out /tmp/rvm-regenerated.md
+
+      - name: Equality gate — committed matrix must match the regenerated one
+        run: |
+          if ! diff -u FIDUCIAL-MESH-RVM-001.md /tmp/rvm-regenerated.md; then
+            echo "::error::FIDUCIAL-MESH-RVM-001.md is stale or hand-edited. Regenerate with:"
+            echo "::error::  fm-mandated FIDUCIAL-MESH-SPEC-001.md --rvm --commit \$(git log -1 --format=%H -- FIDUCIAL-MESH-SPEC-001.md) --out FIDUCIAL-MESH-RVM-001.md"
+            exit 1
+          fi
+          echo "RVM equality gate PASS — matrix matches the §0.5 annotations, no defect rows."
