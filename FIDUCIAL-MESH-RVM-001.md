@@ -1,8 +1,8 @@
-<!-- GENERATED from §0.5 annotations at `fea2b296dc2a177d94663fb30d5089c9d312d2fc` — hand edits fail CI; the annotations are normative, this matrix is derived. -->
+<!-- GENERATED from §0.5 annotations at `0c65904ec38906a4835d3984b98d57db875f5ce2` — hand edits fail CI; the annotations are normative, this matrix is derived. -->
 
 # Fiducial Mesh — Requirements Verification Matrix (RVM-001)
 
-> **GENERATED from §0.5 annotations at `fea2b296dc2a177d94663fb30d5089c9d312d2fc` — hand edits fail CI; the annotations are normative, this matrix is derived.**
+> **GENERATED from §0.5 annotations at `0c65904ec38906a4835d3984b98d57db875f5ce2` — hand edits fail CI; the annotations are normative, this matrix is derived.**
 >
 > SPEC-001 v1.2.3 · 157 requirements · 136 Conformance-test-mandated. NASA/SP-2016-6105 Rev 2, Appendix D structure — `[FM-*]` identifier → method(s).
 
