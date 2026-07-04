@@ -1,7 +1,7 @@
 ---
 title: "FIDUCIAL-MESH-SPEC-001 — Fiducial Mesh Platform Specification"
 doc_type: specification
-status: draft
+status: released
 version: v1.2.3
 date: 2026-07-03
 license: CC-BY-4.0
