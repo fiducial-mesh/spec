@@ -14,6 +14,14 @@ authors:
     orcid: "https://orcid.org/0009-0009-1389-2259"
     affiliation: "Agentics Labs LLC"
 repository-code: "https://github.com/fiducial-mesh/spec"
+doi: "10.5281/zenodo.21109752"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21109752"
+    description: "Fiducial Mesh Specification (FIDUCIAL-MESH-SPEC-001), concept DOI: all versions"
+  - type: doi
+    value: "10.5281/zenodo.21110033"
+    description: "Fiducial Mesh Handbook (FIDUCIAL-MESH-HDBK-001), concept DOI: all versions"
 license: CC-BY-4.0
 version: "v1.2.3"
 date-released: "2026-07-03"
