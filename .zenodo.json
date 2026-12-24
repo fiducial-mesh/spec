@@ -1,0 +1,16 @@
+{
+  "title": "Fiducial Mesh: Specification (FIDUCIAL-MESH-SPEC-001), Handbook (HDBK-001) and Verification Matrix (RVM-001)",
+  "upload_type": "publication",
+  "publication_type": "standard",
+  "description": "An open specification for cradle-to-grave traceability of AI-assisted engineering: sovereign agent identity, policy, audit and knowledge-grounding primitives for regulated, certifiable AI, portable across the operator's choice of substrate. Cite the version you conform to.",
+  "creators": [
+    {"name": "Beam, Gregory", "orcid": "0009-0009-1389-2259", "affiliation": "Agentics Labs LLC"}
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "communities": [{"identifier": "agentics-labs"}],
+  "keywords": ["AI governance", "traceability", "audit", "agent identity", "specification"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/fiducial-mesh/spec", "relation": "isSupplementedBy", "scheme": "url"}
+  ]
+}
