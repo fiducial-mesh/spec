@@ -13,7 +13,6 @@ authors:
     alias: KI7MT
     orcid: "https://orcid.org/0009-0009-1389-2259"
     affiliation: "Agentics Labs LLC"
-  - name: "Agentics Labs LLC"
 repository-code: "https://github.com/fiducial-mesh/spec"
 license: CC-BY-4.0
 version: "v1.2.3"
